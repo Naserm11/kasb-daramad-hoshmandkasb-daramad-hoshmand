@@ -1,104 +1,275 @@
 
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>کسب درآمد هوشمند</title>
+
 <style>
-body{font-family:tahoma;background:#f1f5f9;margin:0;color:#172554}
-header{background:linear-gradient(135deg,#075985,#2563eb);color:white;text-align:center;padding:30px 15px}
-main{max-width:600px;margin:20px auto;padding:12px}
-.card{background:white;padding:20px;margin:15px 0;border-radius:16px;box-shadow:0 3px 12px #0001}
-h2{font-size:19px}
-input{width:95%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:9px}
-button{background:#2563eb;color:white;border:0;padding:12px 20px;border-radius:9px;cursor:pointer}
-.task{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.points{font-size:25px;color:#16a34a;font-weight:bold}
-footer{text-align:center;color:#64748b;padding:20px}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Tahoma, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  color: #172554;
+  line-height: 1.9;
+}
+
+header {
+  background: linear-gradient(135deg,#075985,#2563eb);
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+header h1 {
+  font-size: 25px;
+  margin: 0;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
+main {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 12px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px #0001;
+}
+
+h2 {
+  font-size: 19px;
+  margin-top: 0;
+  color: #075985;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 15px;
+  width: 100%;
+}
+
+button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.task button {
+  width: auto;
+}
+
+.points {
+  font-size: 25px;
+  color: #16a34a;
+  font-weight: bold;
+}
+
+.info {
+  background: #eff6ff;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #64748b;
+  padding: 20px;
+  font-size: 13px;
+}
+
+.hidden {
+  display: none;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>💰 کسب درآمد هوشمند</h1>
-<p>با هوشمندی، مهارت و تلاش درآمد بساز</p>
+  <h1>💰 کسب درآمد هوشمند</h1>
+  <p>با هوشمندی، مهارت و تلاش درآمد بساز</p>
 </header>
+
 <main>
-<section class="card">
-<h2>👤 ثبت‌نام کاربر</h2>
-<input id="name" placeholder="نام و نام خانوادگی">
-<input id="ita" placeholder="شناسه ایتا بدون @">
-<button onclick="register()">ثبت‌نام</button>
-<p id="welcome"></p>
+
+<section class="card" id="registerBox">
+  <h2>👤 ثبت‌نام کاربر</h2>
+  <input id="name" placeholder="نام و نام خانوادگی">
+  <input id="ita" placeholder="شناسه ایتا بدون @">
+  <button onclick="register()">ثبت‌نام</button>
+  <p id="registerMessage"></p>
+</section>
+
+<section class="card hidden" id="accountBox">
+  <h2>👤 حساب کاربری</h2>
+  <p>خوش آمدی: <strong id="userName"></strong></p>
+  <p>شناسه ایتا: <span id="userIta"></span></p>
+  <p>امتیاز شما:</p>
+  <div class="points" id="points">0</div>
 </section>
 
 <section class="card">
-<h2>🏆 امتیاز شما</h2>
-<div class="points" id="points">0</div>
-امتیاز
+  <h2>📱 مأموریت‌های روزانه</h2>
+  <p>با انجام مأموریت‌ها امتیاز کسب کن.</p>
+  <div class="info task">
+    <span>🎯 مأموریت روزانه</span>
+    <strong>10 امتیاز</strong>
+  </div>
+  <button id="missionButton" onclick="mission()" disabled>
+    دریافت 10 امتیاز
+  </button>
+  <p id="missionMessage"></p>
 </section>
 
 <section class="card">
-<h2>📱 مأموریت‌های روزانه</h2>
-<div class="task">
-<span>آشنایی با کسب درآمد اینترنتی</span>
-<button onclick="mission()">دریافت 10 امتیاز</button>
-</div>
-<p id="message"></p>
+  <h2>🎮 بازی و سرگرمی</h2>
+  <p>معرفی بازی‌ها و برنامه‌های درآمدزا</p>
+  <p>به‌زودی بازی‌ها و سرگرمی‌های جذاب اضافه می‌شوند.</p>
 </section>
 
 <section class="card">
-<h2>🎮 بازی و سرگرمی</h2>
-<p>معرفی بازی‌ها و برنامه‌های درآمدزا</p>
+  <h2>💼 فرصت‌های کاری</h2>
+  <p>ایده‌های کسب درآمد و مشاغل آنلاین</p>
+  <p>به‌زودی فرصت‌های کاری معرفی خواهند شد.</p>
 </section>
 
 <section class="card">
-<h2>💼 فرصت‌های کاری</h2>
-<p>ایده‌های کسب درآمد و مشاغل آنلاین</p>
+  <h2>👥 دعوت دوستان</h2>
+  <p>دوستان خود را به کسب درآمد هوشمند دعوت کن.</p>
+  <p>سیستم دعوت دوستان به‌زودی فعال می‌شود.</p>
 </section>
 
 <section class="card">
-<h2>👥 دعوت دوستان</h2>
-<p>دوستان خود را به کسب درآمد هوشمند دعوت کنید.</p>
+  <h2>💳 کیف پول</h2>
+  <p>مجموع امتیاز شما:</p>
+  <div class="points" id="walletPoints">0</div>
+  <p>امکان تبدیل امتیاز به وجه نقد پس از راه‌اندازی سیستم پرداخت اعلام خواهد شد.</p>
 </section>
 
-<section class="card">
-<h2>💳 کیف پول</h2>
-<p>امتیازهای شما: <span id="wallet">0</span></p>
-<p>بخش برداشت به‌زودی فعال می‌شود.</p>
-</section>
 </main>
-<footer>کسب درآمد هوشمند | همراه شما برای درآمد بهتر</footer>
+
+<footer>
+  کسب درآمد هوشمند | همراه شما برای درآمد بهتر
+</footer>
 
 <script>
-let points=Number(localStorage.getItem("points")||0);
-let done=localStorage.getItem("missionDone")==="yes";
+let user = JSON.parse(localStorage.getItem("smartUser")) || null;
+let score = Number(localStorage.getItem("smartScore")) || 0;
 
-function update(){
-document.getElementById("points").innerText=points;
-document.getElementById("wallet").innerText=points;
+function showAccount() {
+  if (!user) return;
+
+  document.getElementById("registerBox").classList.add("hidden");
+  document.getElementById("accountBox").classList.remove("hidden");
+
+  document.getElementById("userName").textContent = user.name;
+  document.getElementById("userIta").textContent = user.ita;
+
+  document.getElementById("missionButton").disabled = false;
+
+  updateScore();
 }
-function register(){
-let name=document.getElementById("name").value.trim();
-let ita=document.getElementById("ita").value.trim().replace("@","");
-if(!name||!ita){alert("نام و شناسه ایتا را وارد کنید");return;}
-localStorage.setItem("name",name);
-localStorage.setItem("ita",ita);
-document.getElementById("welcome").innerText="خوش آمدی "+name+" 🌹";
+
+function register() {
+  const name = document.getElementById("name").value.trim();
+  const ita = document.getElementById("ita").value.trim().replace(/^@/, "");
+
+  if (!name || !ita) {
+    document.getElementById("registerMessage").textContent =
+      "لطفاً نام و شناسه ایتا را وارد کنید.";
+    return;
+  }
+
+  if (/\s/.test(ita)) {
+    document.getElementById("registerMessage").textContent =
+      "شناسه ایتا نباید فاصله داشته باشد.";
+    return;
+  }
+
+  if (user) {
+    document.getElementById("registerMessage").textContent =
+      "قبلاً ثبت‌نام کرده‌اید.";
+    return;
+  }
+
+  user = { name: name, ita: ita };
+
+  localStorage.setItem("smartUser", JSON.stringify(user));
+
+  showAccount();
 }
-function mission(){
-if(done){document.getElementById("message").innerText="این مأموریت قبلاً انجام شده است.";return;}
-points+=10;
-done=true;
-localStorage.setItem("points",points);
-localStorage.setItem("missionDone","yes");
-document.getElementById("message").innerText="۱۰ امتیاز دریافت کردی!";
-update();
+
+function updateScore() {
+  document.getElementById("points").textContent = score;
+  document.getElementById("walletPoints").textContent = score;
+  localStorage.setItem("smartScore", score);
 }
-if(localStorage.getItem("name")){
-document.getElementById("welcome").innerText="خوش آمدی "+localStorage.getItem("name")+" 🌹";
+
+function mission() {
+  if (!user) {
+    alert("ابتدا ثبت‌نام کنید.");
+    return;
+  }
+
+  const today = new Date().toLocaleDateString("en-CA");
+  const lastMission = localStorage.getItem("lastMission");
+
+  if (lastMission === today) {
+    document.getElementById("missionMessage").textContent =
+      "مأموریت امروز را قبلاً انجام داده‌اید.";
+    return;
+  }
+
+  score += 10;
+
+  localStorage.setItem("lastMission", today);
+
+  updateScore();
+
+  document.getElementById("missionMessage").textContent =
+    "تبریک! 10 امتیاز به حساب شما اضافه شد. 🎉";
+
+  document.getElementById("missionButton").disabled = true;
 }
-update();
+
+showAccount();
 </script>
+
 </body>
 </html>
