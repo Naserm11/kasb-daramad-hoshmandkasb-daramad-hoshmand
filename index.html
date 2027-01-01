@@ -1,19 +1,104 @@
-💰 کسب درآمد هوشمند
-با هوشمندی، مهارت و تلاش درآمد بساز
 
-👤 ثبت‌نام کاربر
-نام و نام خانوادگی
- 
-شناسه ایتا بدون @
- ثبت‌نام
-📱 مأموریت‌های روزانه
-به‌زودی فعال می‌شود.
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کسب درآمد هوشمند</title>
+<style>
+body{font-family:tahoma;background:#f1f5f9;margin:0;color:#172554}
+header{background:linear-gradient(135deg,#075985,#2563eb);color:white;text-align:center;padding:30px 15px}
+main{max-width:600px;margin:20px auto;padding:12px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:16px;box-shadow:0 3px 12px #0001}
+h2{font-size:19px}
+input{width:95%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:9px}
+button{background:#2563eb;color:white;border:0;padding:12px 20px;border-radius:9px;cursor:pointer}
+.task{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.points{font-size:25px;color:#16a34a;font-weight:bold}
+footer{text-align:center;color:#64748b;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>💰 کسب درآمد هوشمند</h1>
+<p>با هوشمندی، مهارت و تلاش درآمد بساز</p>
+</header>
+<main>
+<section class="card">
+<h2>👤 ثبت‌نام کاربر</h2>
+<input id="name" placeholder="نام و نام خانوادگی">
+<input id="ita" placeholder="شناسه ایتا بدون @">
+<button onclick="register()">ثبت‌نام</button>
+<p id="welcome"></p>
+</section>
 
-🎮 بازی و سرگرمی
-معرفی بازی‌ها و برنامه‌های درآمدزا
+<section class="card">
+<h2>🏆 امتیاز شما</h2>
+<div class="points" id="points">0</div>
+امتیاز
+</section>
 
-💼 فرصت‌های کاری
-ایده‌های کسب درآمد و مشاغل آنلاین
+<section class="card">
+<h2>📱 مأموریت‌های روزانه</h2>
+<div class="task">
+<span>آشنایی با کسب درآمد اینترنتی</span>
+<button onclick="mission()">دریافت 10 امتیاز</button>
+</div>
+<p id="message"></p>
+</section>
 
-💳 کیف پول
-امتیازهای شما در این بخش نمایش داده می‌شود.
+<section class="card">
+<h2>🎮 بازی و سرگرمی</h2>
+<p>معرفی بازی‌ها و برنامه‌های درآمدزا</p>
+</section>
+
+<section class="card">
+<h2>💼 فرصت‌های کاری</h2>
+<p>ایده‌های کسب درآمد و مشاغل آنلاین</p>
+</section>
+
+<section class="card">
+<h2>👥 دعوت دوستان</h2>
+<p>دوستان خود را به کسب درآمد هوشمند دعوت کنید.</p>
+</section>
+
+<section class="card">
+<h2>💳 کیف پول</h2>
+<p>امتیازهای شما: <span id="wallet">0</span></p>
+<p>بخش برداشت به‌زودی فعال می‌شود.</p>
+</section>
+</main>
+<footer>کسب درآمد هوشمند | همراه شما برای درآمد بهتر</footer>
+
+<script>
+let points=Number(localStorage.getItem("points")||0);
+let done=localStorage.getItem("missionDone")==="yes";
+
+function update(){
+document.getElementById("points").innerText=points;
+document.getElementById("wallet").innerText=points;
+}
+function register(){
+let name=document.getElementById("name").value.trim();
+let ita=document.getElementById("ita").value.trim().replace("@","");
+if(!name||!ita){alert("نام و شناسه ایتا را وارد کنید");return;}
+localStorage.setItem("name",name);
+localStorage.setItem("ita",ita);
+document.getElementById("welcome").innerText="خوش آمدی "+name+" 🌹";
+}
+function mission(){
+if(done){document.getElementById("message").innerText="این مأموریت قبلاً انجام شده است.";return;}
+points+=10;
+done=true;
+localStorage.setItem("points",points);
+localStorage.setItem("missionDone","yes");
+document.getElementById("message").innerText="۱۰ امتیاز دریافت کردی!";
+update();
+}
+if(localStorage.getItem("name")){
+document.getElementById("welcome").innerText="خوش آمدی "+localStorage.getItem("name")+" 🌹";
+}
+update();
+</script>
+</body>
+</html>
